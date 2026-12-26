@@ -1,0 +1,10 @@
+order_id,platform,status,gross,commission,ads,refund,cancellation_charge,restaurant_cancelled,packaging_fee,gst_on_fees,payout
+SYN-001,Swiggy,delivered,300,60,0,0,0,No,10,12.6,217.4
+SYN-002,Swiggy,delivered,300,69.3,0,0,0,No,10,14.27,206.43
+SYN-003,Zomato,delivered,450,90,50,0,0,No,10,27,273
+SYN-004,Zomato,delivered,280,56,0,120,0,No,10,11.88,82.12
+SYN-005,Swiggy,cancelled,350,70,0,0,80,No,10,28.8,161.2
+SYN-006,Swiggy,delivered,320,64,0,0,0,No,20,15.12,220.88
+SYN-007,Zomato,delivered,300,60,0,0,0,No,10,20,210
+SYN-001,Swiggy,delivered,300,60,0,0,0,No,10,12.6,217.4
+SYN-008,Zomato,delivered,500,100,0,0,0,No,10,19.8,370.2
