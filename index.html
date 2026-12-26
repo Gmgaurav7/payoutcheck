@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayoutCheck — Swiggy/Zomato payout audit</title>
+<style>
+:root{color-scheme:light dark}body{font-family:system-ui,sans-serif;margin:0;padding:1rem;max-width:960px;margin-inline:auto;line-height:1.5}
+button,input{font:inherit;min-height:44px}button{padding:.6rem 1.2rem;border-radius:.6rem;cursor:pointer}
+table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}td,th{border:1px solid #8884;padding:.4rem .6rem;text-align:left}
+.card{border:1px solid #8884;border-radius:1rem;padding:1rem;margin:1rem 0}
+</style></head><body>
+<h1>PayoutCheck</h1>
+<p>Apni Swiggy/Zomato settlement CSV yahin check karo — file browser me hi rehti hai, server par kabhi nahi jaati.</p>
+<div class="card">
+<label>Settlement CSV <input type="file" id="file" accept=".csv,text/csv"></label>
+<button id="demo">Synthetic demo data chalao</button>
+<button id="download" disabled>Exceptions CSV download</button>
+</div>
+<div id="out" aria-live="polite"></div>
+<script type="module">
+import {parseCSV,auditOrders,exceptionsToCSV} from './src/audit.mjs';
+let last=[];
+function show(rows,label){
+  const {exceptions,summary}=auditOrders(rows); last=exceptions;
+  document.getElementById('download').disabled=!exceptions.length;
+  document.getElementById('out').innerHTML=
+   `<div class="card"><strong>${label}</strong><br>Orders checked: ${summary.ordersChecked} ·
+    Gross: ₹${summary.grossChecked.toLocaleString('en-IN')} ·
+    Exceptions: ${summary.exceptionCount} · <strong>Total: ₹${summary.totalExceptionAmount.toLocaleString('en-IN')}</strong></div>`+
+   (exceptions.length?`<table><tr><th>Type</th><th>Order</th><th>Amount ₹</th><th>Detail</th></tr>${
+     exceptions.map(e=>`<tr><td>${e.type}</td><td>${e.orderId}</td><td>${e.amount}</td><td>${e.detail}</td></tr>`).join('')}</table>`
+     :'<p>Koi exception nahi mila. Hisaab saaf hai.</p>');
+}
+document.getElementById('file').addEventListener('change',async e=>{
+  const f=e.target.files[0]; if(f) show(parseCSV(await f.text()), f.name);
+});
+document.getElementById('demo').addEventListener('click',async()=>{
+  show(parseCSV(await (await fetch('data/sample-settlement.csv')).text()),'SYNTHETIC demo data — real restaurant nahi hai');
+});
+document.getElementById('download').addEventListener('click',()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([exceptionsToCSV(last)],{type:'text/csv'}));
+  a.download='payoutcheck-exceptions.csv'; a.click(); URL.revokeObjectURL(a.href);
+});
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+  "name": "payoutcheck",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Order-by-order Swiggy/Zomato payout audit for small restaurants. Files processed locally, never uploaded.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "audit:sample": "node src/cli.mjs data/sample-settlement.csv",
+    "serve": "npx --yes serve . -l 3000"
+  },
+  "engines": { "node": ">=20" }
+}
