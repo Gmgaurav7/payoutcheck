@@ -1,44 +1,79 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PayoutCheck — Swiggy/Zomato payout audit</title>
+<title>PayoutCheck — Swiggy/Zomato Payout Audit | PeeSwizz Labs</title>
+<meta name="description" content="Check Swiggy and Zomato settlements order by order. First 3 reports free, each up to 90 days. Your file stays in your browser.">
 <style>
-:root{color-scheme:light dark}body{font-family:system-ui,sans-serif;margin:0;padding:1rem;max-width:960px;margin-inline:auto;line-height:1.5}
-button,input{font:inherit;min-height:44px}button{padding:.6rem 1.2rem;border-radius:.6rem;cursor:pointer}
-table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}td,th{border:1px solid #8884;padding:.4rem .6rem;text-align:left}
-.card{border:1px solid #8884;border-radius:1rem;padding:1rem;margin:1rem 0}
+:root{color-scheme:light dark;--g:#0B3D2E;--y:#F2B705}*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;margin:0;line-height:1.55;background:Canvas;color:CanvasText}
+header{background:var(--g);color:#fff;padding:2rem 1rem}header .wrap,main{max-width:980px;margin:auto}
+h1{margin:.2rem 0;font-size:clamp(1.8rem,5vw,3rem)} .tag{color:var(--y);font-weight:700}
+main{padding:1rem}button,input,select{font:inherit;min-height:44px;border-radius:.6rem}
+button{padding:.6rem 1.2rem;cursor:pointer;background:var(--g);color:#fff;border:0;font-weight:700}
+button.secondary{background:transparent;color:inherit;border:2px solid var(--g)}
+.card{border:1px solid #8885;border-radius:1rem;padding:1rem;margin:1rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}td,th{border:1px solid #8885;padding:.4rem .6rem;text-align:left}
+.badge{display:inline-block;background:var(--y);color:#111;padding:.2rem .6rem;border-radius:99px;font-weight:700}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
+<header><div class="wrap"><div class="tag">PeeSwizz Labs</div>
 <h1>PayoutCheck</h1>
-<p>Apni Swiggy/Zomato settlement CSV yahin check karo — file browser me hi rehti hai, server par kabhi nahi jaati.</p>
-<div class="card">
+<p>Swiggy / Zomato settlement ka order-by-order check — commission, ads, refunds, packaging aur GST-on-fees, order IDs ke saath.</p>
+<p><span class="badge">Pehli 3 reports FREE</span> <span class="badge">Har report 90 din tak</span></p>
+<p>File aapke browser me hi rehti hai. Hum aapka Swiggy/Zomato login kabhi nahi maangte.</p></div></header>
+<main>
+<section class="card" aria-labelledby="account"><h2 id="account">1. Account banaiye</h2>
+<label>Restaurant / Outlet naam <input id="outlet" autocomplete="organization" placeholder="e.g. My Cloud Kitchen"></label>
+<label>Platform <select id="platform"><option>Swiggy</option><option>Zomato</option><option>Dono</option></select></label>
+<button id="saveAccount">Account save karein (isi device par)</button>
+<p id="accountMsg" aria-live="polite"></p>
+<p><strong>Free reports bache:</strong> <span id="remaining">3</span> / 3</p></section>
+
+<section class="grid">
+<div class="card"><h2>Mobile par report download</h2><ol>
+<li>Swiggy/Zomato partner app kholein → Finance / Payouts.</li>
+<li>Paid cycle chunein → Payout annexure / Settlement Report (Excel) download karein.</li>
+<li>Neeche file choose karke report generate karein.</li></ol></div>
+<div class="card"><h2>Laptop par report download</h2><ol>
+<li>Partner dashboard → Finance / Past payouts.</li>
+<li>Week/cycle → Download payout reports → Excel file lein.</li>
+<li>File yahan upload karein, columns auto-map honge.</li></ol></div>
+<div class="card"><h2>Kaunsi reports milti hain</h2><ul>
+<li>Exception audit (order IDs ke saath)</li><li>Payout summary</li>
+<li>Ads &amp; deductions ledger</li><li>Discount funding</li>
+<li>Tax pack checklist for CA</li><li>Week/month comparison</li></ul></div>
+</section>
+
+<section class="card"><h2>2. Settlement file upload karein</h2>
+<p>Excel se Order Level tab ko CSV save karke upload karein. PDF summary nahi chalegi — order-level file chahiye.</p>
 <label>Settlement CSV <input type="file" id="file" accept=".csv,text/csv"></label>
-<button id="demo">Synthetic demo data chalao</button>
+<button id="demo" class="secondary">Synthetic demo chalao</button>
 <button id="download" disabled>Exceptions CSV download</button>
-</div>
+<p id="limitMsg" aria-live="polite"></p></section>
 <div id="out" aria-live="polite"></div>
+<footer class="card"><p>PayoutCheck by PeeSwizz Labs. Ye tool numbers saaf karke deta hai; tax/legal salah nahi deta. Demo data synthetic hai.</p></footer>
+</main>
 <script type="module">
 import {parseCSV,auditOrders,exceptionsToCSV} from './src/audit.mjs';
+import {freeEntitlement} from './src/entitlement.mjs';
 let last=[];
-function show(rows,label){
-  const {exceptions,summary}=auditOrders(rows); last=exceptions;
-  document.getElementById('download').disabled=!exceptions.length;
-  document.getElementById('out').innerHTML=
-   `<div class="card"><strong>${label}</strong><br>Orders checked: ${summary.ordersChecked} ·
-    Gross: ₹${summary.grossChecked.toLocaleString('en-IN')} ·
-    Exceptions: ${summary.exceptionCount} · <strong>Total: ₹${summary.totalExceptionAmount.toLocaleString('en-IN')}</strong></div>`+
-   (exceptions.length?`<table><tr><th>Type</th><th>Order</th><th>Amount ₹</th><th>Detail</th></tr>${
-     exceptions.map(e=>`<tr><td>${e.type}</td><td>${e.orderId}</td><td>${e.amount}</td><td>${e.detail}</td></tr>`).join('')}</table>`
-     :'<p>Koi exception nahi mila. Hisaab saaf hai.</p>');
+const store=JSON.parse(localStorage.getItem('payoutcheck')||'{"reports":[]}');
+function save(){localStorage.setItem('payoutcheck',JSON.stringify(store));renderEntitlement()}
+function renderEntitlement(){const e=freeEntitlement(store.reports);document.getElementById('remaining').textContent=e.remaining;return e}
+renderEntitlement();
+if(store.outlet){document.getElementById('outlet').value=store.outlet;document.getElementById('accountMsg').textContent='Account saved: '+store.outlet}
+document.getElementById('saveAccount').onclick=()=>{store.outlet=document.getElementById('outlet').value.trim();store.platform=document.getElementById('platform').value;save();document.getElementById('accountMsg').textContent=store.outlet?('Account saved: '+store.outlet+' ('+store.platform+')'):'Outlet naam likhein.'};
+function show(rows,label,countFree){
+ const e=renderEntitlement();
+ if(countFree&&!e.canGenerate){document.getElementById('limitMsg').textContent='3 free reports poori ho gayi hain. Aage ke liye PeeSwizz Labs se sampark karein.';return}
+ const {exceptions,summary}=auditOrders(rows);last=exceptions;
+ if(countFree){store.reports.push({free:true,at:new Date().toISOString(),label});save()}
+ document.getElementById('download').disabled=!exceptions.length;
+ document.getElementById('out').innerHTML=`<div class="card"><strong>${label}</strong><br>Orders checked: ${summary.ordersChecked} · Gross: ₹${summary.grossChecked.toLocaleString('en-IN')} · Exceptions: ${summary.exceptionCount} · <strong>Total: ₹${summary.totalExceptionAmount.toLocaleString('en-IN')}</strong></div>`+(exceptions.length?`<table><tr><th>Type</th><th>Order</th><th>Amount ₹</th><th>Detail</th></tr>${exceptions.map(x=>`<tr><td>${x.type}</td><td>${x.orderId}</td><td>${x.amount}</td><td>${x.detail}</td></tr>`).join('')}</table>`:'<p>Koi exception nahi mila. Hisaab saaf hai.</p>');
 }
-document.getElementById('file').addEventListener('change',async e=>{
-  const f=e.target.files[0]; if(f) show(parseCSV(await f.text()), f.name);
-});
-document.getElementById('demo').addEventListener('click',async()=>{
-  show(parseCSV(await (await fetch('data/sample-settlement.csv')).text()),'SYNTHETIC demo data — real restaurant nahi hai');
-});
-document.getElementById('download').addEventListener('click',()=>{
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([exceptionsToCSV(last)],{type:'text/csv'}));
-  a.download='payoutcheck-exceptions.csv'; a.click(); URL.revokeObjectURL(a.href);
-});
+document.getElementById('file').addEventListener('change',async ev=>{const f=ev.target.files[0];if(f)show(parseCSV(await f.text()),f.name,true)});
+document.getElementById('demo').onclick=async()=>show(parseCSV(await (await fetch('data/sample-settlement.csv')).text()),'SYNTHETIC demo — real restaurant nahi hai',false);
+document.getElementById('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exceptionsToCSV(last)],{type:'text/csv'}));a.download='payoutcheck-exceptions.csv';a.click();URL.revokeObjectURL(a.href)};
 </script></body></html>

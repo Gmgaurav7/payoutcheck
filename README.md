@@ -47,3 +47,6 @@ not tax filing or tax advice; GST items are flagged for CA review.
 ## Status
 Validation build (Dec 2026). Settlement export formats vary by platform, city
 and contract; first audits are manual for this reason.
+
+## Update 27 Dec 2026
+First 3 reports free (up to 90-day window each), account/login concept, Swiggy/Zomato Excel upload mapping, tutorial + platform two-link model. See docs/PLATFORM-REPORTS-AND-PRODUCT.md. Tests: 15 pass.
