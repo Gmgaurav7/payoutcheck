@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sample Report — PayoutCheck | PeeSwizz Labs</title>
 <meta name="description" content="PayoutCheck sample report — nakli data par dekho report kaisi dikhti hai.">
@@ -11,36 +11,45 @@ main{padding:1rem}.card{border:1px solid #8885;border-radius:1rem;padding:1rem;m
 .sample{display:inline-block;background:#c0392b;color:#fff;font-weight:800;padding:.3rem .8rem;border-radius:.4rem;letter-spacing:.08em}
 .big{font-size:clamp(1.6rem,6vw,2.4rem);font-weight:800}
 table{border-collapse:collapse;width:100%}td,th{border:1px solid #8885;padding:.45rem .6rem;text-align:left}
+.langtoggle{display:inline-flex;border:2px solid #fff;border-radius:99px;overflow:hidden}.langtoggle button{background:transparent;color:#fff;border:0;padding:.35rem .9rem;min-height:44px;font-weight:700;cursor:pointer;font:inherit}.langtoggle button[aria-pressed="true"]{background:var(--y);color:#111}
 .btn{display:inline-block;min-height:44px;padding:.7rem 1.2rem;border-radius:.6rem;background:var(--g);color:#fff;font-weight:700;text-decoration:none}
 </style></head><body>
-<header><div class="wrap"><p><a href="index.html" style="color:var(--y)">← PayoutCheck home</a></p>
+<header><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap"><p><a href="index.html" style="color:var(--y)" data-p="home">← PayoutCheck home</a></p><div class="langtoggle" role="group" aria-label="Language / भाषा"><button type="button" id="langEn" aria-pressed="true">EN</button><button type="button" id="langHi" aria-pressed="false">हिंदी</button></div></div>
 <h1>Sample Report</h1><p><span class="sample">SAMPLE — NAKLI DATA</span></p>
-<p>Ye ek nakli example hai. Aapki report aapki apni settlement file se banegi.</p></div></header>
+<p data-p="intro">This is a dummy example. Your report will be made from your own settlement file.</p></div></header>
 <main>
 <section class="card"><p><span class="sample">SAMPLE</span></p>
-<h2>Sample Dhaba, Lucknow (nakli restaurant)</h2>
-<p>Period: 1 hafta · Orders checked: 412</p>
-<p class="big">₹3,847 ke charges mile jo contract se zyada lage</p>
+<h2 data-p="dhaba">Sample Dhaba, Lucknow (dummy restaurant)</h2>
+<p data-p="period">Period: 1 week · Orders checked: 412</p>
+<p class="big" data-p="big">₹3,847 in charges above the contract were found</p>
 <table><tr><th>Category</th><th>Amount ₹</th></tr>
 <tr><td>Commission difference</td><td>1,920</td></tr>
-<tr><td>Ads charges (opt-in nahi tha)</td><td>860</td></tr>
-<tr><td>Delivered order par refund kata</td><td>640</td></tr>
+<tr><td data-p="c2">Ads charges (not opted in)</td><td>860</td></tr>
+<tr><td data-p="c3">Refund deducted on a delivered order</td><td>640</td></tr>
 <tr><td>Cancellation charges</td><td>427</td></tr>
 <tr><th>Total exceptions</th><th>3,847</th></tr></table></section>
 <section class="card"><p><span class="sample">SAMPLE</span></p>
-<h2>Order-level saboot (example)</h2>
+<h2 data-p="proofTitle">Order-level evidence (example)</h2>
 <table><tr><th>Type</th><th>Order</th><th>Amount ₹</th><th>Detail</th></tr>
-<tr><td>Commission</td><td>ORD-100231</td><td>184</td><td>Contract 20%, kata 24%</td></tr>
-<tr><td>Ads</td><td>ORD-100245</td><td>96</td><td>Ads opt-in nahi, phir bhi kata</td></tr>
-<tr><td>Refund</td><td>ORD-100260</td><td>320</td><td>Order delivered tha, refund kata</td></tr>
-<tr><td>Cancellation</td><td>ORD-100278</td><td>150</td><td>Restaurant ne cancel nahi kiya</td></tr></table>
-<p>Asli report me har exception ke saath order ID aur detail hoti hai, taaki platform ko dispute me saboot de sako.</p></section>
-<section class="card"><h2>Ab apni file check karo</h2>
-<p>Pehli 3 reports free hain. Password ya OTP kabhi nahi chahiye.</p>
-<p><a class="btn" href="index.html">Apni settlement file check karo</a></p>
-<p>Khud na ho paye to file email kar do, hum check kar denge: <a href="mailto:gauravmishragm14.8@gmail.com?subject=PayoutCheck%20file%20check">gauravmishragm14.8@gmail.com</a></p>
-<p>Poori jaanch ke liye manual audit ₹999 hai — exceptions ₹999 se kam nikle to poora refund. <a href="refund.html">Refund Policy</a></p></section>
+<tr><td>Commission</td><td>ORD-100231</td><td>184</td><td data-p="d1">Contract 20%, deducted 24%</td></tr>
+<tr><td>Ads</td><td>ORD-100245</td><td>96</td><td data-p="d2">Ads not opted in, still deducted</td></tr>
+<tr><td>Refund</td><td>ORD-100260</td><td>320</td><td data-p="d3">Order was delivered, refund deducted</td></tr>
+<tr><td>Cancellation</td><td>ORD-100278</td><td>150</td><td data-p="d4">Restaurant did not cancel</td></tr></table>
+<p data-p="proofNote">In a real report every exception carries the order ID and detail, so you can give the platform evidence in a dispute.</p></section>
+<section class="card"><h2 data-p="ctaTitle">Now check your own file</h2>
+<p data-p="ctaFree">First 3 reports are free. We never need your password or OTP.</p>
+<p><a class="btn" href="index.html" data-p="ctaBtn">Check my settlement file</a></p>
+<p data-p="ctaEmail">If you cannot do it yourself, email us the file and we will check it: <a href="mailto:gauravmishragm14.8@gmail.com?subject=PayoutCheck%20file%20check">gauravmishragm14.8@gmail.com</a></p>
+<p data-p="ctaManual">For the full check, the manual audit is ₹999 — full refund if exceptions are below ₹999. <a href="refund.html">Refund Policy</a></p></section>
 <footer class="card"><p><strong>PeeSwizz Labs</strong> (Proprietor: Gaurav Mishra) · Udyam Registration: UDYAM-UP-75-0219834 · Varanasi, Uttar Pradesh, India</p>
 <nav><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund Policy</a> · <a href="contact.html">Contact</a></nav>
-<p>PayoutCheck is not affiliated with Swiggy or Zomato. Upar ke saare numbers nakli example hain.</p></footer>
-</main></body></html>
+<p data-p="footNote">PayoutCheck is not affiliated with Swiggy or Zomato. All numbers above are a dummy example.</p></footer>
+</main><script>
+const PAGE={en:{},hi:{home:'← PayoutCheck होम',intro:'यह एक नकली उदाहरण है। आपकी रिपोर्ट आपकी अपनी सेटलमेंट फ़ाइल से बनेगी।',dhaba:'Sample Dhaba, Lucknow (नकली रेस्तरां)',period:'अवधि: 1 हफ़्ता · जाँचे गए ऑर्डर: 412',big:'₹3,847 के शुल्क मिले जो कॉन्ट्रैक्ट से ज़्यादा लगे',c2:'विज्ञापन शुल्क (opt-in नहीं था)',c3:'डिलीवर हुए ऑर्डर पर रिफंड कटा',proofTitle:'ऑर्डर-स्तर का सबूत (उदाहरण)',d1:'कॉन्ट्रैक्ट 20%, कटा 24%',d2:'विज्ञापन opt-in नहीं, फिर भी कटा',d3:'ऑर्डर डिलीवर था, रिफंड कटा',d4:'रेस्तरां ने कैंसल नहीं किया',proofNote:'असली रिपोर्ट में हर अपवाद के साथ ऑर्डर ID और विवरण होता है, ताकि प्लेटफ़ॉर्म को विवाद में सबूत दे सको।',ctaTitle:'अब अपनी फ़ाइल जाँचो',ctaFree:'पहली 3 रिपोर्ट मुफ़्त हैं। पासवर्ड या OTP कभी नहीं चाहिए।',ctaBtn:'अपनी सेटलमेंट फ़ाइल जाँचो',ctaEmail:'ख़ुद न हो पाए तो फ़ाइल ईमेल कर दो, हम जाँच देंगे: <a href="mailto:gauravmishragm14.8@gmail.com?subject=PayoutCheck%20file%20check">gauravmishragm14.8@gmail.com</a>',ctaManual:'पूरी जाँच के लिए मैनुअल ऑडिट ₹999 है — अपवाद ₹999 से कम निकले तो पूरा रिफंड। <a href="refund.html">रिफंड नीति</a>',footNote:'PayoutCheck का Swiggy या Zomato से कोई संबंध नहीं है। ऊपर के सारे नंबर नकली उदाहरण हैं।'}};
+const EN={};document.querySelectorAll('[data-p]').forEach(el=>EN[el.dataset.p]=el.innerHTML);PAGE.en=EN;
+let lang=localStorage.getItem('payoutcheck-lang')==='hi'?'hi':'en';
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-p]').forEach(el=>{const v=PAGE[lang][el.dataset.p];if(v)el.innerHTML=v});document.getElementById('langEn').setAttribute('aria-pressed',lang==='en');document.getElementById('langHi').setAttribute('aria-pressed',lang==='hi');localStorage.setItem('payoutcheck-lang',lang)}
+document.getElementById('langEn').onclick=()=>{lang='en';applyLang()};
+document.getElementById('langHi').onclick=()=>{lang='hi';applyLang()};
+applyLang();
+</script></body></html>

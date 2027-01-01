@@ -16,13 +16,14 @@ button.secondary{background:transparent;color:inherit;border:2px solid var(--g)}
 table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}td,th{border:1px solid #8885;padding:.4rem .6rem;text-align:left}
 .badge{display:inline-block;background:var(--y);color:#111;padding:.2rem .6rem;border-radius:99px;font-weight:700}
 :focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.langtoggle{display:inline-flex;border:2px solid #fff;border-radius:99px;overflow:hidden}.langtoggle button{background:transparent;color:#fff;border:0;padding:.35rem .9rem;min-height:44px;font-weight:700;cursor:pointer}.langtoggle button[aria-pressed="true"]{background:var(--y);color:#111}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap"><div class="tag">PeeSwizz Labs</div><label><span data-i18n="language">Language</span> <select id="lang" aria-label="Language"></select></label></div>
+<header><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap"><div class="tag">PeeSwizz Labs</div><div class="langtoggle" role="group" aria-label="Language / भाषा"><button type="button" id="langEn" aria-pressed="true">EN</button><button type="button" id="langHi" aria-pressed="false">हिंदी</button></div></div>
 <h1>Swiggy/Zomato ne kitna kaata, galat kaata to kitna?</h1>
 <p data-i18n="tagline">PayoutCheck — 3 simple steps me apni settlement report check karo. Commission, ads, refunds aur cancellation charges order ID ke saath dikhenge.</p>
-<p style="font-size:1.15rem;font-weight:700">① File chuno &nbsp; ② Check karo &nbsp; ③ Report dekho</p>
-<p><a href="sample.html" style="color:var(--y);font-weight:700">Sample report dekho →</a></p>
+<p style="font-size:1.15rem;font-weight:700" data-p="steps">① File chuno &nbsp; ② Check karo &nbsp; ③ Report dekho</p>
+<p><a href="sample.html" style="color:var(--y);font-weight:700" data-p="sampleLink">Sample report dekho →</a></p>
 <p><span class="badge" data-i18n="badgeFree">Pehli 3 reports FREE</span> <span class="badge" data-i18n="badge90">Har report 90 din tak</span></p>
 <p data-i18n="privacy">File aapke browser me hi rehti hai. Hum aapka Swiggy/Zomato login kabhi nahi maangte.</p></div></header>
 <main>
@@ -42,33 +43,33 @@ table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}td,th{bo
 <li data-i18n="r5">Tax pack checklist for CA</li><li data-i18n="r6">Week/month comparison</li></ul></div>
 </section>
 
-<section class="card"><h2 >1. Settlement file chuno, 2. Check karo, 3. Report dekho</h2>
-<p><strong>CSV file hai?</strong> Excel se Order Level tab ko CSV save karke yahan chuno, report turant banegi.</p>
-<p><strong>Excel file hai ya CSV banana mushkil hai?</strong> Koi baat nahi — file email kar do, hum check karke bata denge: <a href="mailto:gauravmishragm14.8@gmail.com?subject=PayoutCheck%20file%20check">gauravmishragm14.8@gmail.com</a></p>
-<p>🔒 Password ya OTP kabhi nahi chahiye. Free check me file aapke browser me hi rehti hai; email ki gayi file sirf report banane ke liye hai aur 30 din ke andar delete ho jati hai. Aapka data kisi ko becha ya dikhaya nahi jata.</p>
+<section class="card"><h2 data-p="uploadTitle">1. Choose settlement file, 2. Check, 3. See report</h2>
+<p data-p="csvHelp"><strong>CSV file hai?</strong> Excel se Order Level tab ko CSV save karke yahan chuno, report turant banegi.</p>
+<p data-p="excelHelp"><strong>Excel file hai ya CSV banana mushkil hai?</strong> Koi baat nahi — file email kar do, hum check karke bata denge: <a href="mailto:gauravmishragm14.8@gmail.com?subject=PayoutCheck%20file%20check">gauravmishragm14.8@gmail.com</a></p>
+<p data-p="privacyLine">🔒 Password ya OTP kabhi nahi chahiye. Free check me file aapke browser me hi rehti hai; email ki gayi file sirf report banane ke liye hai aur 30 din ke andar delete ho jati hai. Aapka data kisi ko becha ya dikhaya nahi jata.</p>
 <p><strong data-i18n="freeRemaining">Free reports bache:</strong> <span id="remaining2">3</span> / 3</p>
 <label><span data-i18n="fileLabel">Settlement CSV</span> <input type="file" id="file" accept=".csv,.xlsx,.xls,.pdf,text/csv"></label>
 <button id="demo" class="secondary" data-i18n="demo">Synthetic demo chalao</button>
 <button id="download" disabled data-i18n="download">Exceptions CSV download</button>
 <p id="limitMsg" aria-live="polite"></p></section>
 <div id="out" aria-live="polite"></div>
-<section class="card" aria-labelledby="account"><h2 id="account" >Optional: apna naam save karein</h2>
+<section class="card" aria-labelledby="account"><h2 id="account" data-p="accountOptional">Optional: save your name</h2>
 <label><span data-i18n="outletLabel">Restaurant / Outlet naam</span> <input id="outlet" autocomplete="organization" placeholder="e.g. My Cloud Kitchen"></label>
 <label><span data-i18n="platformLabel">Platform</span> <select id="platform"><option>Swiggy</option><option>Zomato</option><option data-i18n="both">Dono</option></select></label>
 <button id="saveAccount" data-i18n="saveAccount">Account save karein (isi device par)</button>
 <p id="accountMsg" aria-live="polite"></p>
 <p><strong data-i18n="freeRemaining">Free reports bache:</strong> <span id="remaining">3</span> / 3</p></section>
 
-<section class="card"><h2>Aapko kya fayda hoga?</h2><div class="grid">
-<div><h3>₹ Galat kata paisa saamne aayega</h3><p>Commission, ads, refund aur cancellation charges me jo contract se zyada kata, wo order ID ke saath dikhega. Chhoti galti bhi har hafte judti hai — mahine me hazaron ban sakte hain.</p></div>
-<div><h3>⏱ Time bachega</h3><p>Settlement file ki sainkadon lines khud milane me ghante lagte hain. Yahan report kuch minute me taiyaar.</p></div>
-<div><h3>📋 Dispute aasan hoga</h3><p>Platform ko shikayat karne ke liye taiyaar saboot milega — kaunsa order, kitna kata, kitna katna chahiye tha.</p></div>
-<div><h3>✅ Sab sahi hai to bhi sukoon</h3><p>Agar koi galat charge nahi mila, to bhi pata chal jayega ki payout sahi aaya hai.</p></div></div>
-<p><strong>Sach wali baat:</strong> Hum paisa wapas dilane ki guarantee nahi dete — faisla platform ka hota hai. Hum sahi hisaab aur saboot dete hain, jisse aapki baat mazboot hoti hai.</p>
-<p><a href="sample.html"><strong>Sample report dekho</strong></a> — nakli data par report kaisi dikhti hai.</p></section>
-<section class="card"><h2>Khud na ho paye? Poori jaanch hum kar denge — ₹999</h2>
-<p>Ek settlement file/period ka manual audit, complete file milne ke 48 hours ke andar report. Agar report me mile total exceptions ₹999 se kam hue, to poori ₹999 fee refund — <a href="refund.html">Refund Policy</a> dekhein. GST registered nahi hai, bill par GST charge nahi hota. Koi recovery guarantee nahi hai; dispute ka final faisla platform ka hota hai.</p>
-<p>File email kar do, hum check kar denge. Sawal ho to email karein: <a href="mailto:gauravmishragm14.8@gmail.com">gauravmishragm14.8@gmail.com</a></p></section>
+<section class="card"><h2 data-p="benefitTitle">Aapko kya fayda hoga?</h2><div class="grid">
+<div><h3 data-p="b1t">₹ Galat kata paisa saamne aayega</h3><p data-p="b1">Commission, ads, refund aur cancellation charges me jo contract se zyada kata, wo order ID ke saath dikhega. Chhoti galti bhi har hafte judti hai — mahine me hazaron ban sakte hain.</p></div>
+<div><h3 data-p="b2t">⏱ Time bachega</h3><p data-p="b2">Settlement file ki sainkadon lines khud milane me ghante lagte hain. Yahan report kuch minute me taiyaar.</p></div>
+<div><h3 data-p="b3t">📋 Dispute aasan hoga</h3><p data-p="b3">Platform ko shikayat karne ke liye taiyaar saboot milega — kaunsa order, kitna kata, kitna katna chahiye tha.</p></div>
+<div><h3 data-p="b4t">✅ Sab sahi hai to bhi sukoon</h3><p data-p="b4">Agar koi galat charge nahi mila, to bhi pata chal jayega ki payout sahi aaya hai.</p></div></div>
+<p data-p="honest"><strong>Sach wali baat:</strong> Hum paisa wapas dilane ki guarantee nahi dete — faisla platform ka hota hai. Hum sahi hisaab aur saboot dete hain, jisse aapki baat mazboot hoti hai.</p>
+<p data-p="sampleCta"><a href="sample.html"><strong>Sample report dekho</strong></a> — nakli data par report kaisi dikhti hai.</p></section>
+<section class="card"><h2 data-p="manualTitle">Khud na ho paye? Poori jaanch hum kar denge — ₹999</h2>
+<p data-p="manualBody">Ek settlement file/period ka manual audit, complete file milne ke 48 hours ke andar report. Agar report me mile total exceptions ₹999 se kam hue, to poori ₹999 fee refund — <a href="refund.html">Refund Policy</a> dekhein. GST registered nahi hai, bill par GST charge nahi hota. Koi recovery guarantee nahi hai; dispute ka final faisla platform ka hota hai.</p>
+<p data-p="manualEmail">File email kar do, hum check kar denge. Sawal ho to email karein: <a href="mailto:gauravmishragm14.8@gmail.com">gauravmishragm14.8@gmail.com</a></p></section>
 <footer class="card"><p data-i18n="footer">PayoutCheck by PeeSwizz Labs. Ye tool numbers saaf karke deta hai; tax/legal salah nahi deta. Demo data synthetic hai.</p>
 <p><strong>PeeSwizz Labs</strong> (Proprietor: Gaurav Mishra) · Udyam Registration: UDYAM-UP-75-0219834 · Varanasi, Uttar Pradesh, India<br>
 Contact: <a href="mailto:gauravmishragm14.8@gmail.com">gauravmishragm14.8@gmail.com</a></p>
@@ -79,30 +80,78 @@ Contact: <a href="mailto:gauravmishragm14.8@gmail.com">gauravmishragm14.8@gmail.
 import {parseCSV,auditOrders,exceptionsToCSV} from './src/audit.mjs';
 import {freeEntitlement} from './src/entitlement.mjs';
 import {LANGUAGES,t,langMeta} from './src/i18n.mjs';
-let lang=localStorage.getItem('payoutcheck-lang')||'hinglish';
-const langSel=document.getElementById('lang');
-LANGUAGES.forEach(l=>{const o=document.createElement('option');o.value=l.code;o.textContent=l.name;langSel.append(o)});
-function applyLang(){const m=langMeta(lang);lang=m.code;const d=t(lang);document.documentElement.lang=lang==='hinglish'?'hi-Latn':lang;document.documentElement.dir=m.dir;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=d[el.dataset.i18n];if(v)el.textContent=v});langSel.value=lang;localStorage.setItem('payoutcheck-lang',lang)}
-langSel.onchange=()=>{lang=langSel.value;applyLang()};applyLang();
+
+const PAGE={
+en:{steps:'① Choose file &nbsp; ② Check &nbsp; ③ See report',sampleLink:'See sample report →',
+uploadTitle:'1. Choose settlement file, 2. Check, 3. See report',
+csvHelp:'<strong>Have a CSV file?</strong> Save the Order Level tab from Excel as CSV and choose it here — your report is ready instantly.',
+excelHelp:'<strong>Have an Excel file, or CSV feels difficult?</strong> No problem — email us the file and we will check it for you: <a href="mailto:gauravmishragm14.8@gmail.com?subject=PayoutCheck%20file%20check">gauravmishragm14.8@gmail.com</a>',
+privacyLine:'🔒 We never need your password or OTP. In the free check your file stays in your browser; an emailed file is used only to prepare your report and is deleted within 30 days. Your data is never sold or shown to anyone.',
+accountOptional:'Optional: save your name',benefitTitle:'How does this help you?',
+b1t:'₹ Wrongly deducted money comes to light',b1:'Where commission, ads, refunds or cancellation charges exceed your contract, you will see it with the order ID. Small errors add up every week — they can become thousands in a month.',
+b2t:'⏱ Saves your time',b2:'Matching hundreds of settlement lines yourself takes hours. Here your report is ready in minutes.',
+b3t:'📋 Disputes become easier',b3:'You get ready evidence for the platform — which order, how much was deducted, and how much should have been deducted.',
+b4t:'✅ Peace of mind when all is correct',b4:'If no wrong charge is found, you still know your payout came correctly.',
+honest:'<strong>Honest note:</strong> We do not guarantee money back — the platform decides. We give you the correct calculation and evidence, which makes your case strong.',
+sampleCta:'<a href="sample.html"><strong>See the sample report</strong></a> — how a report looks, on dummy data.',
+manualTitle:'Cannot do it yourself? We will do the full check — ₹999',
+manualBody:'Manual audit of one settlement file/period, report within 48 hours of receiving the complete file. If total exceptions found are below ₹999, the full ₹999 fee is refunded — see the <a href="refund.html">Refund Policy</a>. We are not GST-registered, so no GST is charged on the bill. There is no recovery guarantee; the platform takes the final dispute decision.',
+manualEmail:'Email us the file and we will check it. Questions? Write to: <a href="mailto:gauravmishragm14.8@gmail.com">gauravmishragm14.8@gmail.com</a>',
+limitMsg:'Your 3 free reports are complete. Further checking is available through the ₹999 manual audit — full refund if exceptions are below ₹999. <a href="mailto:gauravmishragm14.8@gmail.com?subject=PayoutCheck%20manual%20audit">Email us</a>',
+upsell:'<strong>This is the free check.</strong> The full check — every charge against your contract, with dispute evidence — is in the manual audit. ₹999, with a full refund if exceptions are below ₹999. <a href="mailto:gauravmishragm14.8@gmail.com?subject=PayoutCheck%20manual%20audit">Email for manual audit</a>',
+emailHelp:' <a href="mailto:gauravmishragm14.8@gmail.com?subject=PayoutCheck%20help">Email us the file</a> and we will tell you.',
+errPdf:'This is a PDF, so order-wise checking is not possible from it. Please download the Excel/CSV settlement report from the partner app and send that.',
+errExcel:'This is an Excel file — only CSV works here. Save the Order Level tab as CSV and choose it, or simply email us the Excel file and we will check it.',
+errCols:'We received the file, but some columns could not be recognised. Do not worry — email us the file and we will check it manually and tell you. There is no charge for this.',
+errLoad:'The file did not load. Please try once more, or send it by email.',outletRequired:'Please enter the outlet name.'},
+hi:{steps:'① फ़ाइल चुनो &nbsp; ② जाँचो &nbsp; ③ रिपोर्ट देखो',sampleLink:'नमूना रिपोर्ट देखो →',
+uploadTitle:'1. सेटलमेंट फ़ाइल चुनो, 2. जाँचो, 3. रिपोर्ट देखो',
+csvHelp:'<strong>CSV फ़ाइल है?</strong> Excel से Order Level टैब को CSV के रूप में सेव करके यहाँ चुनो, रिपोर्ट तुरंत बनेगी।',
+excelHelp:'<strong>Excel फ़ाइल है या CSV बनाना मुश्किल है?</strong> कोई बात नहीं — फ़ाइल ईमेल कर दो, हम जाँचकर बता देंगे: <a href="mailto:gauravmishragm14.8@gmail.com?subject=PayoutCheck%20file%20check">gauravmishragm14.8@gmail.com</a>',
+privacyLine:'🔒 पासवर्ड या OTP कभी नहीं चाहिए। मुफ़्त जाँच में फ़ाइल आपके ब्राउज़र में ही रहती है; ईमेल की गई फ़ाइल सिर्फ़ रिपोर्ट बनाने के लिए है और 30 दिन के अंदर डिलीट हो जाती है। आपका डेटा किसी को बेचा या दिखाया नहीं जाता।',
+accountOptional:'वैकल्पिक: अपना नाम सेव करें',benefitTitle:'आपको क्या फ़ायदा होगा?',
+b1t:'₹ ग़लत कटा पैसा सामने आएगा',b1:'कमीशन, विज्ञापन, रिफंड और कैंसलेशन शुल्कों में जो कॉन्ट्रैक्ट से ज़्यादा कटा, वह ऑर्डर ID के साथ दिखेगा। छोटी ग़लती भी हर हफ़्ते जुड़ती है — महीने में हज़ारों बन सकते हैं।',
+b2t:'⏱ समय बचेगा',b2:'सेटलमेंट फ़ाइल की सैकड़ों लाइनें ख़ुद मिलाने में घंटे लगते हैं। यहाँ रिपोर्ट कुछ मिनट में तैयार।',
+b3t:'📋 विवाद आसान होगा',b3:'प्लेटफ़ॉर्म को शिकायत करने के लिए तैयार सबूत मिलेगा — कौन-सा ऑर्डर, कितना कटा, कितना कटना चाहिए था।',
+b4t:'✅ सब सही है तो भी सुकून',b4:'अगर कोई ग़लत शुल्क नहीं मिला, तो भी पता चल जाएगा कि पेआउट सही आया है।',
+honest:'<strong>सच वाली बात:</strong> हम पैसा वापस दिलाने की गारंटी नहीं देते — फ़ैसला प्लेटफ़ॉर्म का होता है। हम सही हिसाब और सबूत देते हैं, जिससे आपकी बात मज़बूत होती है।',
+sampleCta:'<a href="sample.html"><strong>नमूना रिपोर्ट देखो</strong></a> — नकली डेटा पर रिपोर्ट कैसी दिखती है।',
+manualTitle:'ख़ुद न हो पाए? पूरी जाँच हम कर देंगे — ₹999',
+manualBody:'एक सेटलमेंट फ़ाइल/अवधि का मैनुअल ऑडिट, पूरी फ़ाइल मिलने के 48 घंटे के अंदर रिपोर्ट। अगर रिपोर्ट में मिले कुल अपवाद ₹999 से कम हुए, तो पूरी ₹999 फ़ीस वापस — <a href="refund.html">रिफंड नीति</a> देखें। GST पंजीकृत नहीं है, बिल पर GST नहीं लगता। वसूली की कोई गारंटी नहीं है; विवाद का अंतिम फ़ैसला प्लेटफ़ॉर्म का होता है।',
+manualEmail:'फ़ाइल ईमेल कर दो, हम जाँच देंगे। सवाल हो तो ईमेल करें: <a href="mailto:gauravmishragm14.8@gmail.com">gauravmishragm14.8@gmail.com</a>',
+limitMsg:'आपकी 3 मुफ़्त रिपोर्ट हो गई हैं। आगे की जाँच के लिए मैनुअल ऑडिट ₹999 है — अपवाद ₹999 से कम निकले तो पूरा रिफंड। <a href="mailto:gauravmishragm14.8@gmail.com?subject=PayoutCheck%20manual%20audit">ईमेल करो</a>',
+upsell:'<strong>यह मुफ़्त जाँच है।</strong> पूरी जाँच — कॉन्ट्रैक्ट के हिसाब से हर शुल्क और विवाद सबूत के साथ — मैनुअल ऑडिट में होती है। ₹999, और अपवाद ₹999 से कम निकले तो पूरा रिफंड। <a href="mailto:gauravmishragm14.8@gmail.com?subject=PayoutCheck%20manual%20audit">मैनुअल ऑडिट के लिए ईमेल करो</a>',
+emailHelp:' <a href="mailto:gauravmishragm14.8@gmail.com?subject=PayoutCheck%20madad">फ़ाइल ईमेल कर दो</a>, हम बता देंगे।',
+errPdf:'यह PDF है, इससे ऑर्डर-वार जाँच नहीं होती। पार्टनर ऐप से Excel/CSV सेटलमेंट रिपोर्ट डाउनलोड करके भेजो।',
+errExcel:'यह Excel फ़ाइल है — यहाँ सिर्फ़ CSV चलती है। Order Level टैब को CSV सेव करके चुनो, या Excel फ़ाइल ही ईमेल कर दो, हम जाँच देंगे।',
+errCols:'फ़ाइल मिल गई, लेकिन कुछ कॉलम पहचान में नहीं आए। घबराइए मत — फ़ाइल ईमेल कर दीजिए, हम मैनुअली जाँचकर बता देंगे। इसके पैसे नहीं लगेंगे।',
+errLoad:'फ़ाइल लोड नहीं हुई। एक बार फिर कोशिश करो, या ईमेल पर भेज दो।',outletRequired:'आउटलेट का नाम लिखें।'}};
+const P=()=>PAGE[lang]||PAGE.en;
+
+let lang=localStorage.getItem('payoutcheck-lang')==='hi'?'hi':'en';
+function applyLang(){const m=langMeta(lang);const d=t(lang);document.documentElement.lang=lang;document.documentElement.dir=m.dir;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=d[el.dataset.i18n];if(v)el.textContent=v});document.querySelectorAll('[data-p]').forEach(el=>{const v=P()[el.dataset.p];if(v)el.innerHTML=v});document.getElementById('langEn').setAttribute('aria-pressed',lang==='en');document.getElementById('langHi').setAttribute('aria-pressed',lang==='hi');localStorage.setItem('payoutcheck-lang',lang)}
+document.getElementById('langEn').onclick=()=>{lang='en';applyLang()};
+document.getElementById('langHi').onclick=()=>{lang='hi';applyLang()};
+applyLang();
 let last=[];
 const store=JSON.parse(localStorage.getItem('payoutcheck')||'{"reports":[]}');
 function save(){localStorage.setItem('payoutcheck',JSON.stringify(store));renderEntitlement()}
 function renderEntitlement(){const e=freeEntitlement(store.reports);document.getElementById('remaining').textContent=e.remaining;const r2=document.getElementById('remaining2');if(r2)r2.textContent=e.remaining;return e}
 renderEntitlement();
 if(store.outlet){document.getElementById('outlet').value=store.outlet;document.getElementById('accountMsg').textContent=t(lang).accountSaved+': '+store.outlet}
-document.getElementById('saveAccount').onclick=()=>{store.outlet=document.getElementById('outlet').value.trim();store.platform=document.getElementById('platform').value;save();document.getElementById('accountMsg').textContent=store.outlet?(t(lang).accountSaved+': '+store.outlet+' ('+store.platform+')'):'Outlet naam likhein.'};
+document.getElementById('saveAccount').onclick=()=>{store.outlet=document.getElementById('outlet').value.trim();store.platform=document.getElementById('platform').value;save();document.getElementById('accountMsg').textContent=store.outlet?(t(lang).accountSaved+': '+store.outlet+' ('+store.platform+')'):P().outletRequired};
 function show(rows,label,countFree){
  const e=renderEntitlement();
- if(countFree&&!e.canGenerate){document.getElementById('limitMsg').innerHTML='Aapki 3 free reports ho gayi hain. Aage ki jaanch ke liye manual audit ₹999 hai — exceptions ₹999 se kam nikle to poora refund. <a href="mailto:gauravmishragm14.8@gmail.com?subject=PayoutCheck%20manual%20audit">Email karo</a>';return}
+ if(countFree&&!e.canGenerate){document.getElementById('limitMsg').innerHTML=P().limitMsg;return}
  const {exceptions,summary}=auditOrders(rows);last=exceptions;
  if(countFree){store.reports.push({free:true,at:new Date().toISOString(),label});save()}
  document.getElementById('download').disabled=!exceptions.length;
- document.getElementById('out').innerHTML=`<div class="card"><strong>${label}</strong><br>${t(lang).ordersChecked}: ${summary.ordersChecked} · ${t(lang).gross}: ₹${summary.grossChecked.toLocaleString('en-IN')} · ${t(lang).exceptions}: ${summary.exceptionCount} · <strong>${t(lang).total}: ₹${summary.totalExceptionAmount.toLocaleString('en-IN')}</strong></div>`+(exceptions.length?`<table><tr><th>${t(lang).type}</th><th>${t(lang).order}</th><th>${t(lang).amount}</th><th>${t(lang).detail}</th></tr>${exceptions.map(x=>`<tr><td>${x.type}</td><td>${x.orderId}</td><td>${x.amount}</td><td>${x.detail}</td></tr>`).join('')}</table>`:`<p>${t(lang).noExceptions}</p>`)+`<div class="card"><strong>Ye free check hai.</strong> Poori jaanch — contract ke hisaab se har charge aur dispute saboot ke saath — manual audit me hoti hai. ₹999, aur exceptions ₹999 se kam nikle to poora refund. <a href="mailto:gauravmishragm14.8@gmail.com?subject=PayoutCheck%20manual%20audit">Manual audit ke liye email karo</a></div>`;
+ document.getElementById('out').innerHTML=`<div class="card"><strong>${label}</strong><br>${t(lang).ordersChecked}: ${summary.ordersChecked} · ${t(lang).gross}: ₹${summary.grossChecked.toLocaleString('en-IN')} · ${t(lang).exceptions}: ${summary.exceptionCount} · <strong>${t(lang).total}: ₹${summary.totalExceptionAmount.toLocaleString('en-IN')}</strong></div>`+(exceptions.length?`<table><tr><th>${t(lang).type}</th><th>${t(lang).order}</th><th>${t(lang).amount}</th><th>${t(lang).detail}</th></tr>${exceptions.map(x=>`<tr><td>${x.type}</td><td>${x.orderId}</td><td>${x.amount}</td><td>${x.detail}</td></tr>`).join('')}</table>`:`<p>${t(lang).noExceptions}</p>`)+`<div class="card">${P().upsell}</div>`;
 }
-document.getElementById('file').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;const msg=document.getElementById('limitMsg');const email=' <a href="mailto:gauravmishragm14.8@gmail.com?subject=PayoutCheck%20madad">File email kar do</a>, hum bata denge.';
-if(/\.pdf$/i.test(f.name)){msg.innerHTML='Ye PDF hai, isse order-wise check nahi hota. Partner app se Excel/CSV settlement report download karke bhejo.'+email;return}
-if(/\.(xlsx|xls)$/i.test(f.name)){msg.innerHTML='Ye Excel file hai — yahan sirf CSV chalti hai. Order Level tab ko CSV save karke chuno, ya Excel file hi email kar do, hum check kar denge.'+email;return}
-try{const rows=parseCSV(await f.text());if(!rows.length||!('order_id' in rows[0])){msg.innerHTML='File mil gayi, lekin kuch column pehchan me nahi aaye. Ghabraiye mat — file email kar dijiye, hum manually check karke bata denge. Iske paise nahi lagenge.'+email;return}msg.textContent='';show(rows,f.name,true)}catch(e){msg.innerHTML='File load nahi hui. Ek baar phir try karo, ya email par bhej do.'+email}});
+document.getElementById('file').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;const msg=document.getElementById('limitMsg');const email=P().emailHelp;
+if(/\.pdf$/i.test(f.name)){msg.innerHTML=P().errPdf+email;return}
+if(/\.(xlsx|xls)$/i.test(f.name)){msg.innerHTML=P().errExcel+email;return}
+try{const rows=parseCSV(await f.text());if(!rows.length||!('order_id' in rows[0])){msg.innerHTML=P().errCols+email;return}msg.textContent='';show(rows,f.name,true)}catch(e){msg.innerHTML=P().errLoad+email}});
 document.getElementById('demo').onclick=async()=>show(parseCSV(await (await fetch('data/sample-settlement.csv')).text()),t(lang).demoLabel,false);
 document.getElementById('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exceptionsToCSV(last)],{type:'text/csv'}));a.download='payoutcheck-exceptions.csv';a.click();URL.revokeObjectURL(a.href)};
 </script></body></html>
