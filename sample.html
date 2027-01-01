@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Report — PayoutCheck | PeeSwizz Labs</title>
+<meta name="description" content="PayoutCheck sample report — nakli data par dekho report kaisi dikhti hai.">
+<style>
+:root{color-scheme:light dark;--g:#0B3D2E;--y:#F2B705}*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;margin:0;line-height:1.55;background:Canvas;color:CanvasText}
+header{background:var(--g);color:#fff;padding:1.5rem 1rem}header .wrap,main{max-width:860px;margin:auto}
+main{padding:1rem}.card{border:1px solid #8885;border-radius:1rem;padding:1rem;margin:1rem 0}
+.sample{display:inline-block;background:#c0392b;color:#fff;font-weight:800;padding:.3rem .8rem;border-radius:.4rem;letter-spacing:.08em}
+.big{font-size:clamp(1.6rem,6vw,2.4rem);font-weight:800}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #8885;padding:.45rem .6rem;text-align:left}
+.btn{display:inline-block;min-height:44px;padding:.7rem 1.2rem;border-radius:.6rem;background:var(--g);color:#fff;font-weight:700;text-decoration:none}
+</style></head><body>
+<header><div class="wrap"><p><a href="index.html" style="color:var(--y)">← PayoutCheck home</a></p>
+<h1>Sample Report</h1><p><span class="sample">SAMPLE — NAKLI DATA</span></p>
+<p>Ye ek nakli example hai. Aapki report aapki apni settlement file se banegi.</p></div></header>
+<main>
+<section class="card"><p><span class="sample">SAMPLE</span></p>
+<h2>Sample Dhaba, Lucknow (nakli restaurant)</h2>
+<p>Period: 1 hafta · Orders checked: 412</p>
+<p class="big">₹3,847 ke charges mile jo contract se zyada lage</p>
+<table><tr><th>Category</th><th>Amount ₹</th></tr>
+<tr><td>Commission difference</td><td>1,920</td></tr>
+<tr><td>Ads charges (opt-in nahi tha)</td><td>860</td></tr>
+<tr><td>Delivered order par refund kata</td><td>640</td></tr>
+<tr><td>Cancellation charges</td><td>427</td></tr>
+<tr><th>Total exceptions</th><th>3,847</th></tr></table></section>
+<section class="card"><p><span class="sample">SAMPLE</span></p>
+<h2>Order-level saboot (example)</h2>
+<table><tr><th>Type</th><th>Order</th><th>Amount ₹</th><th>Detail</th></tr>
+<tr><td>Commission</td><td>ORD-100231</td><td>184</td><td>Contract 20%, kata 24%</td></tr>
+<tr><td>Ads</td><td>ORD-100245</td><td>96</td><td>Ads opt-in nahi, phir bhi kata</td></tr>
+<tr><td>Refund</td><td>ORD-100260</td><td>320</td><td>Order delivered tha, refund kata</td></tr>
+<tr><td>Cancellation</td><td>ORD-100278</td><td>150</td><td>Restaurant ne cancel nahi kiya</td></tr></table>
+<p>Asli report me har exception ke saath order ID aur detail hoti hai, taaki platform ko dispute me saboot de sako.</p></section>
+<section class="card"><h2>Ab apni file check karo</h2>
+<p>Pehli 3 reports free hain. Password ya OTP kabhi nahi chahiye.</p>
+<p><a class="btn" href="index.html">Apni settlement file check karo</a></p>
+<p>Khud na ho paye to file email kar do, hum check kar denge: <a href="mailto:gauravmishragm14.8@gmail.com?subject=PayoutCheck%20file%20check">gauravmishragm14.8@gmail.com</a></p>
+<p>Poori jaanch ke liye manual audit ₹999 hai — exceptions ₹999 se kam nikle to poora refund. <a href="refund.html">Refund Policy</a></p></section>
+<footer class="card"><p><strong>PeeSwizz Labs</strong> (Proprietor: Gaurav Mishra) · Udyam Registration: UDYAM-UP-75-0219834 · Varanasi, Uttar Pradesh, India</p>
+<nav><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund Policy</a> · <a href="contact.html">Contact</a></nav>
+<p>PayoutCheck is not affiliated with Swiggy or Zomato. Upar ke saare numbers nakli example hain.</p></footer>
+</main></body></html>
