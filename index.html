@@ -19,8 +19,8 @@ table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}td,th{bo
 .langtoggle{display:inline-flex;border:2px solid #fff;border-radius:99px;overflow:hidden}.langtoggle button{background:transparent;color:#fff;border:0;padding:.35rem .9rem;min-height:44px;font-weight:700;cursor:pointer}.langtoggle button[aria-pressed="true"]{background:var(--y);color:#111}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap"><div class="tag">PeeSwizz Labs</div><div class="langtoggle" role="group" aria-label="Language / भाषा"><button type="button" id="langEn" aria-pressed="true">EN</button><button type="button" id="langHi" aria-pressed="false">हिंदी</button></div></div>
-<h1>Swiggy/Zomato ne kitna kaata, galat kaata to kitna?</h1>
+<header><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap"><div class="tag">PeeSwizz Labs</div><label style="display:inline-flex;align-items:center;gap:.5rem"><span aria-hidden="true">🌐</span><select id="lang" aria-label="Language / भाषा / زبان" style="min-height:44px;border-radius:.6rem;padding:.4rem .6rem;font:inherit"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="bn">বাংলা</option><option value="gu">ગુજરાતી</option><option value="ml">മലയാളം</option><option value="pa">ਪੰਜਾਬੀ</option><option value="or">ଓଡ଼ିଆ</option><option value="as">অসমীয়া</option><option value="ur">اردو</option></select></label></div>
+<h1 data-p="hook">Swiggy/Zomato ne kitna kaata, galat kaata to kitna?</h1>
 <p data-i18n="tagline">PayoutCheck — 3 simple steps me apni settlement report check karo. Commission, ads, refunds aur cancellation charges order ID ke saath dikhenge.</p>
 <p style="font-size:1.15rem;font-weight:700" data-p="steps">① File chuno &nbsp; ② Check karo &nbsp; ③ Report dekho</p>
 <p><a href="sample.html" style="color:var(--y);font-weight:700" data-p="sampleLink">Sample report dekho →</a></p>
@@ -80,6 +80,7 @@ Contact: <a href="mailto:gauravmishragm14.8@gmail.com">gauravmishragm14.8@gmail.
 import {parseCSV,auditOrders,exceptionsToCSV} from './src/audit.mjs';
 import {freeEntitlement} from './src/entitlement.mjs';
 import {LANGUAGES,t,langMeta} from './src/i18n.mjs';
+import {PAGE_REGIONAL} from './src/page-i18n.mjs';
 
 const PAGE={
 en:{steps:'① Choose file &nbsp; ② Check &nbsp; ③ See report',sampleLink:'See sample report →',
@@ -126,12 +127,12 @@ errPdf:'यह PDF है, इससे ऑर्डर-वार जाँच �
 errExcel:'यह Excel फ़ाइल है — यहाँ सिर्फ़ CSV चलती है। Order Level टैब को CSV सेव करके चुनो, या Excel फ़ाइल ही ईमेल कर दो, हम जाँच देंगे।',
 errCols:'फ़ाइल मिल गई, लेकिन कुछ कॉलम पहचान में नहीं आए। घबराइए मत — फ़ाइल ईमेल कर दीजिए, हम मैनुअली जाँचकर बता देंगे। इसके पैसे नहीं लगेंगे।',
 errLoad:'फ़ाइल लोड नहीं हुई। एक बार फिर कोशिश करो, या ईमेल पर भेज दो।',outletRequired:'आउटलेट का नाम लिखें।'}};
+PAGE.en.hook='Swiggy/Zomato ne kitna kaata, galat kaata to kitna?';PAGE.hi.hook='Swiggy/Zomato ne kitna kaata, galat kaata to kitna?';Object.assign(PAGE,PAGE_REGIONAL);
 const P=()=>PAGE[lang]||PAGE.en;
 
-let lang=localStorage.getItem('payoutcheck-lang')==='hi'?'hi':'en';
-function applyLang(){const m=langMeta(lang);const d=t(lang);document.documentElement.lang=lang;document.documentElement.dir=m.dir;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=d[el.dataset.i18n];if(v)el.textContent=v});document.querySelectorAll('[data-p]').forEach(el=>{const v=P()[el.dataset.p];if(v)el.innerHTML=v});document.getElementById('langEn').setAttribute('aria-pressed',lang==='en');document.getElementById('langHi').setAttribute('aria-pressed',lang==='hi');localStorage.setItem('payoutcheck-lang',lang)}
-document.getElementById('langEn').onclick=()=>{lang='en';applyLang()};
-document.getElementById('langHi').onclick=()=>{lang='hi';applyLang()};
+const VALID=['en','hi','mr','kn','ta','te','bn','gu','ml','pa','or','as','ur'];let lang=VALID.includes(localStorage.getItem('payoutcheck-lang'))?localStorage.getItem('payoutcheck-lang'):'en';
+function applyLang(){const m=langMeta(lang);const d=t(lang);document.documentElement.lang=lang;document.documentElement.dir=m.dir;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=d[el.dataset.i18n];if(v)el.textContent=v});document.querySelectorAll('[data-p]').forEach(el=>{const v=P()[el.dataset.p];if(v)el.innerHTML=v});document.getElementById('lang').value=lang;localStorage.setItem('payoutcheck-lang',lang)}
+document.getElementById('lang').onchange=e=>{lang=e.target.value;applyLang()};
 applyLang();
 let last=[];
 const store=JSON.parse(localStorage.getItem('payoutcheck')||'{"reports":[]}');
