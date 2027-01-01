@@ -53,7 +53,14 @@ table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}td,th{bo
 <button id="download" disabled data-i18n="download">Exceptions CSV download</button>
 <p id="limitMsg" aria-live="polite"></p></section>
 <div id="out" aria-live="polite"></div>
-<footer class="card"><p data-i18n="footer">PayoutCheck by PeeSwizz Labs. Ye tool numbers saaf karke deta hai; tax/legal salah nahi deta. Demo data synthetic hai.</p></footer>
+<section class="card"><h2>Manual audit — ₹999</h2>
+<p>Ek settlement file/period ka manual audit, complete file milne ke 48 hours ke andar report. Agar report me mile total exceptions ₹999 se kam hue, to poori ₹999 fee refund — <a href="refund.html">Refund Policy</a> dekhein. GST registered nahi hai, bill par GST charge nahi hota. Koi recovery guarantee nahi hai; dispute ka final faisla platform ka hota hai.</p>
+<p>Sawal ho to email karein: <a href="mailto:gauravmishragm14.8@gmail.com">gauravmishragm14.8@gmail.com</a></p></section>
+<footer class="card"><p data-i18n="footer">PayoutCheck by PeeSwizz Labs. Ye tool numbers saaf karke deta hai; tax/legal salah nahi deta. Demo data synthetic hai.</p>
+<p><strong>PeeSwizz Labs</strong> (Proprietor: Gaurav Mishra) · Udyam Registration: UDYAM-UP-75-0219834 · Varanasi, Uttar Pradesh, India<br>
+Contact: <a href="mailto:gauravmishragm14.8@gmail.com">gauravmishragm14.8@gmail.com</a></p>
+<nav><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund Policy</a> · <a href="contact.html">Contact</a></nav>
+<p>PayoutCheck is not affiliated with Swiggy or Zomato.</p></footer>
 </main>
 <script type="module">
 import {parseCSV,auditOrders,exceptionsToCSV} from './src/audit.mjs';
